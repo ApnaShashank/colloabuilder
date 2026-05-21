@@ -58,16 +58,16 @@ export default function Navbar() {
         } rounded-[2rem] overflow-hidden`}>
           
           {/* Internal Content Wrapper */}
-          <div className="flex items-center justify-between px-6 sm:px-10 py-4 relative">
+          <div className="flex items-center justify-between px-6 sm:px-10 py-2 sm:py-2.5 relative">
             
             {/* ── Left: Large Brand Logo ── */}
             <Link href="/" className="flex items-center gap-4 group flex-1">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 relative flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 relative flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
                 <Image 
-                  src="https://ik.imagekit.io/DEMOPROJECT/colloabuilder.png" 
+                  src="https://ik.imagekit.io/DEMOPROJECT/8e860f02-ad41-4d82-b951-335a7cb9d3db.png" 
                   alt="Logo" 
-                  width={48}
-                  height={48}
+                  width={56}
+                  height={56}
                   className="object-contain"
                   priority
                 />

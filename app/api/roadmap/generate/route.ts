@@ -13,8 +13,8 @@ export async function POST(req: Request) {
 
     const { targetRole, focusArea, additionalInfo } = await req.json();
 
-    if (!process.env.GROQ_API_KEY) {
-      return NextResponse.json({ error: "Groq API key is missing." }, { status: 500 });
+    if (!process.env.OPENROUTER_API_KEY) {
+      return NextResponse.json({ error: "OpenRouter API key is missing." }, { status: 500 });
     }
 
     const prompt = `You are an expert technical career coach. I want to become a ${targetRole} with a focus on ${focusArea}. 
@@ -52,14 +52,16 @@ RULES for "type": It MUST be exactly one of: "Video", "Article", "Course", "Docu
 For each milestone, generate a "dailySchedule" with at least 5 days. For each day, specify a clear "task" and the estimated "hours" (e.g., 2, 3).
 Generate exactly 4 milestones, each with 2 resources. Use real, high-quality documentation or tutorial URLs.`;
 
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${process.env.GROQ_API_KEY}`
+        "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+        "HTTP-Referer": "https://colloabuilder.online",
+        "X-Title": "Colloabuilder"
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: "meta-llama/llama-3.1-8b-instruct:free",
         messages: [{ role: "user", content: prompt }],
         response_format: { type: "json_object" }
       })
@@ -67,7 +69,7 @@ Generate exactly 4 milestones, each with 2 resources. Use real, high-quality doc
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      throw new Error(`Groq API Error: ${errorData.error?.message || response.statusText}`);
+      throw new Error(`OpenRouter API Error: ${errorData.error?.message || response.statusText}`);
     }
 
     const aiData = await response.json();

@@ -643,7 +643,7 @@ export default function ProjectCodePage({ params }: { params: Promise<{ id: stri
               </button>
               <div className="flex gap-2">
                 <button onClick={() => setActiveTab('editor')} className={`p-1.5 rounded ${activeTab === 'editor' ? 'bg-[#37373d] text-white' : 'text-[#858585]'}`}><FileCode size={16} /></button>
-                <button onClick={() => setActiveTab('deploy')} className={`p-1.5 rounded ${activeTab === 'deploy' ? 'bg-[#37373d] text-white' : 'text-[#858585]'}`}><Rocket size={16} /></button>
+                <button onClick={() => setActiveTab('deploy')} className={`p-1.5 rounded ${(activeTab as string) === 'deploy' ? 'bg-[#37373d] text-white' : 'text-[#858585]'}`}><Rocket size={16} /></button>
               </div>
             </div>
 

@@ -16,6 +16,8 @@ const PERKS = [
   "AI-powered code reviews & mentorship",
 ];
 
+import { Logo } from "@/components/ui/Logo";
+
 function SignupContent() {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", password: "" });
@@ -78,9 +80,9 @@ function SignupContent() {
           className="w-full max-w-sm"
         >
           {/* Mobile logo */}
-          <Link href="/" className="inline-flex items-center gap-2 mb-10 lg:hidden">
-            <div className="w-7 h-7 bg-[#B54B00] rounded-md flex items-center justify-center font-black text-white italic text-xs">C</div>
-            <span className="text-[11px] font-black uppercase tracking-[0.2em] italic">Colloabuilder</span>
+          <Link href="/" className="inline-flex items-center gap-3 mb-10 lg:hidden">
+            <Logo className="w-16 h-16 sm:w-18 sm:h-18 flex-shrink-0" />
+            <span className="text-[12px] sm:text-[13px] font-black uppercase tracking-[0.25em] italic">Colloabuilder</span>
           </Link>
 
           <div className="mb-10">
@@ -214,9 +216,9 @@ function SignupContent() {
       {/* ── RIGHT PANEL (desktop only) ── */}
       <div className="hidden lg:flex w-[44%] flex-col justify-between p-16 border-l border-white/[0.05] relative z-10">
         {/* Logo */}
-        <Link href="/" className="inline-flex items-center gap-3">
-          <div className="w-8 h-8 bg-[#B54B00] rounded-lg flex items-center justify-center font-black text-white italic text-sm">C</div>
-          <span className="text-[11px] font-black uppercase tracking-[0.2em] text-white italic">Colloabuilder</span>
+        <Link href="/" className="inline-flex items-center gap-4">
+          <Logo className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 transition-transform duration-300 hover:scale-105" />
+          <span className="text-[12px] sm:text-[13px] font-black uppercase tracking-[0.25em] text-white italic">Colloabuilder</span>
         </Link>
 
         {/* Middle content */}

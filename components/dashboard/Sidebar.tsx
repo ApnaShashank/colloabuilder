@@ -107,12 +107,12 @@ export default function Sidebar({ isCollapsed, onToggle, isMobileOpen, onMobileC
         `}
       >
         {/* Brand */}
-        <div className="p-5 pb-4 flex-shrink-0">
+        <div className={`${(isCollapsed && !isMobileOpen) ? "p-4" : "p-5"} pb-4 flex-shrink-0`}>
           <div className="flex items-center justify-between mb-6">
             <Link href="/" className="flex items-center gap-3 w-fit group">
-              <div className={`relative flex-shrink-0 transition-all duration-300 ${(isCollapsed && !isMobileOpen) ? "w-8 h-8" : "w-10 h-10"}`}>
+              <div className={`relative flex-shrink-0 transition-all duration-300 ${(isCollapsed && !isMobileOpen) ? "w-12 h-12" : "w-18 h-18"}`}>
                 <img
-                  src="https://ik.imagekit.io/DEMOPROJECT/colloabuilder.png"
+                  src="https://ik.imagekit.io/DEMOPROJECT/8e860f02-ad41-4d82-b951-335a7cb9d3db.png"
                   alt="Colloabuilder Logo"
                   className="w-full h-full object-contain"
                 />

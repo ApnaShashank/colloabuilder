@@ -360,7 +360,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className={`flex flex-col md:flex-row md:items-center justify-between gap-x-2 sm:gap-x-4 px-3 sm:px-6 py-3 rounded-2xl border transition-all duration-500 w-full max-w-5xl ${
+          className={`flex flex-col md:flex-row md:items-center justify-between gap-x-2 sm:gap-x-4 px-3 sm:px-6 py-1.5 sm:py-2 rounded-2xl border transition-all duration-500 w-full max-w-5xl ${
             scrolled
               ? "bg-black/90 border-white/[0.08] backdrop-blur-xl shadow-[0_8px_40px_rgba(0,0,0,0.8)]"
               : "bg-white/[0.02] border-white/[0.04] backdrop-blur-md"
@@ -368,9 +368,9 @@ export default function Hero() {
         >
           {/* Header Row (Logo + Mobile Controls) */}
           <div className="flex items-center justify-between w-full md:w-auto">
-            <Link href="/" className="flex items-center gap-2 sm:gap-3 flex-shrink-0" onClick={() => setMobileMenuOpen(false)}>
-              <Logo className="w-8 h-8 flex-shrink-0 drop-shadow-[0_0_15px_rgba(181,75,0,0.5)]" />
-              <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-white italic">
+            <Link href="/" className="flex items-center gap-3 sm:gap-4 flex-shrink-0" onClick={() => setMobileMenuOpen(false)}>
+              <Logo className="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 drop-shadow-[0_0_20px_rgba(181,75,0,0.6)] transition-transform duration-300 hover:scale-105" />
+              <span className="text-[11px] sm:text-[12px] font-black uppercase tracking-[0.25em] text-white italic">
                 Colloabuilder
               </span>
             </Link>

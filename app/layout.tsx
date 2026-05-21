@@ -27,23 +27,75 @@ const firaCode = Fira_Code({
   subsets: ["latin"],
 });
 
+export const viewport = {
+  themeColor: "#050505",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "Colloabuilder | The Digital Forge",
-  description: "Bridge the gap between solving algorithms and building production-ready software.",
+  metadataBase: new URL("https://colloabuilder.online"),
+  title: {
+    default: "Colloabuilder | The Digital Forge",
+    template: "%s | Colloabuilder",
+  },
+  description: "Bridge the gap between solving algorithms and building production-ready web apps. Learn, code, collaborate, and deploy in one unified space.",
+  keywords: [
+    "Colloabuilder",
+    "Digital Forge",
+    "collaborative code editor",
+    "real-time development",
+    "learn code",
+    "web development platform",
+    "algorithm to production",
+    "online IDE",
+    "collaborative IDE",
+    "deploy web apps",
+    "software engineering classroom",
+    "nextjs editor"
+  ],
+  authors: [{ name: "Colloabuilder Team" }],
+  creator: "Colloabuilder",
   icons: {
-    icon: "https://ik.imagekit.io/DEMOPROJECT/colloabuilder.png",
-    apple: "https://ik.imagekit.io/DEMOPROJECT/colloabuilder.png",
+    icon: [
+      { url: "https://ik.imagekit.io/DEMOPROJECT/8e860f02-ad41-4d82-b951-335a7cb9d3db.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "https://ik.imagekit.io/DEMOPROJECT/8e860f02-ad41-4d82-b951-335a7cb9d3db.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   openGraph: {
     title: "Colloabuilder | The Digital Forge",
-    description: "Bridge the gap between solving algorithms and building production-ready software.",
-    images: [{ url: "https://ik.imagekit.io/DEMOPROJECT/download.svg" }],
+    description: "Bridge the gap between solving algorithms and building production-ready web apps. Learn, code, collaborate, and deploy in one unified space.",
+    url: "https://colloabuilder.online",
+    siteName: "Colloabuilder",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "https://ik.imagekit.io/DEMOPROJECT/8e860f02-ad41-4d82-b951-335a7cb9d3db.png",
+        width: 1200,
+        height: 630,
+        alt: "Colloabuilder Logo",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Colloabuilder | The Digital Forge",
-    description: "Bridge the gap between solving algorithms and building production-ready software.",
-    images: ["https://ik.imagekit.io/DEMOPROJECT/download.svg"],
+    description: "Bridge the gap between solving algorithms and building production-ready web apps. Learn, code, collaborate, and deploy in one unified space.",
+    images: ["https://ik.imagekit.io/DEMOPROJECT/8e860f02-ad41-4d82-b951-335a7cb9d3db.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
