@@ -1,3 +1,8 @@
+import dotenv from "dotenv";
+import path from "path";
+
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
+
 import connectDB from "../lib/db";
 import Lesson from "../lib/models/Lesson";
 
@@ -772,6 +777,46 @@ const REACT_TOPICS: [number, string, string, string][] = [
     [58, "react-routing-patterns", "React Routing Patterns", "nested routes and layouts"],
     [59, "react-deployment", "React Deployment", "building and shipping React apps"],
     [60, "react-interview-topics", "React Interview Topics", "core concepts for practical interviews"],
+    [61, "react-useactionstate", "React 19 useActionState", "handling form actions and pending state"],
+    [62, "react-useformstatus", "React 19 useFormStatus", "reading parent form status in child components"],
+    [63, "react-useoptimistic", "React 19 useOptimistic", "showing optimistic updates during pending actions"],
+    [64, "react-use-hook", "React 19 use Hook", "reading promises and context in render"],
+    [65, "react-server-actions", "React 19 Server Actions", "calling server functions directly from client"],
+    [66, "react-document-metadata", "React 19 Document Metadata", "native support for title, meta, and link tags"],
+    [67, "react-asset-loading", "React 19 Asset Loading", "stylesheets, fonts, and scripts preloading"],
+    [68, "react-ref-as-prop", "React 19 Ref as Prop", "passing refs directly without forwardRef"],
+    [69, "react-custom-elements", "React 19 Custom Elements", "full support for Custom Elements"],
+    [70, "react-hydration-errors", "React 19 Hydration Errors", "improved logging and mismatch handling"],
+    [71, "react-zustand-basics", "Zustand Basics", "simple, fast, and scalable state management"],
+    [72, "react-zustand-advanced", "Zustand Advanced", "slices pattern, persist middleware, and devtools"],
+    [73, "react-redux-toolkit", "Redux Toolkit (RTK)", "store configuration, slices, and hooks"],
+    [74, "react-rtk-query", "RTK Query", "declarative data fetching and caching in Redux"],
+    [75, "react-recoil-jotai", "Recoil & Jotai", "atomic state management pattern"],
+    [76, "react-tanstack-query", "TanStack Query", "fetching, caching, and synchronizing server state"],
+    [77, "react-tanstack-mutations", "TanStack Query Mutations", "updating server data and cache invalidation"],
+    [78, "react-tanstack-infinite", "TanStack Query Infinite", "infinite scroll and pagination patterns"],
+    [79, "react-state-comparison", "State Management Comparison", "choosing the right state library"],
+    [80, "react-router-data-apis", "React Router Data APIs", "loaders, actions, and page errors"],
+    [81, "react-hook-form", "React Hook Form", "performance-oriented form validation"],
+    [82, "react-formik", "Formik Basics", "legacy form state management"],
+    [83, "react-framer-motion", "Framer Motion", "adding animations to React components"],
+    [84, "react-spring", "React Spring", "physics-based animation library"],
+    [85, "react-css-modules", "CSS Modules", "scoped styling for React components"],
+    [86, "react-styled-components", "Styled Components", "popular CSS-in-JS library"],
+    [87, "react-emotion", "Emotion CSS", "flexible CSS-in-JS library"],
+    [88, "react-tailwind-integration", "Tailwind CSS Integration", "utility-first styling inside React"],
+    [89, "react-testing-library", "React Testing Library", "writing user-centric component tests"],
+    [90, "react-jest-vitest", "Jest & Vitest", "configuring test runners for React"],
+    [91, "react-msw", "Mock Service Worker (MSW)", "mocking APIs for testing frontend logic"],
+    [92, "react-e2e-testing", "React E2E Testing", "testing with Cypress or Playwright"],
+    [93, "react-profiler-api", "React Profiler API", "measuring React render performance"],
+    [94, "react-code-splitting", "Code Splitting", "dynamic imports and lazy loading optimization"],
+    [95, "react-virtualized-lists", "Virtualized Lists", "rendering huge datasets efficiently using react-window"],
+    [96, "react-ssr-express", "React SSR from Scratch", "setting up custom server-side rendering with Express"],
+    [97, "react-custom-ssg", "React Custom SSG", "building static site generator from scratch"],
+    [98, "react-monorepos", "React Monorepos", "managing packages with Turborepo"],
+    [99, "react-security", "React Security Best Practices", "preventing XSS, clickjacking, and injection"],
+    [100, "react-advanced-interview", "Advanced React Interview", "system design and deep architectural concepts"],
 ];
 
 const NEXTJS_TOPICS: [number, string, string, string][] = [

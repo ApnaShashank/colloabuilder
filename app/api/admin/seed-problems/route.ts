@@ -5,7 +5,7 @@ import Lesson from "@/lib/models/Lesson";
 
 const TAILWIND_LESSONS = [
   {
-    category: "tailwind", topic: "intro", title: "Introduction to Tailwind CSS", order: 1,
+    category: "tailwind", topic: "tailwind-intro", title: "Introduction to Tailwind CSS", order: 1,
     content: {
       english: "Tailwind CSS is a utility-first CSS framework. Unlike Bootstrap, it doesn't give you pre-built components. Instead, it provides low-level utility classes like 'flex', 'pt-4', 'text-center' that let you build completely custom designs without leaving your HTML.",
       hinglish: "Tailwind CSS ek utility-first framework hai. Ye pre-built components nahi deta, balki 'flex', 'pt-4', 'text-center' jaise utility classes deta hai jisse aap bina CSS likhe apna custom design HTML mein hi bana sakte hain."
@@ -13,7 +13,7 @@ const TAILWIND_LESSONS = [
     codeSample: { language: "html", filename: "tailwind.html", code: "<div class=\"p-6 max-w-sm mx-auto bg-white rounded-xl shadow-lg flex items-center space-x-4\">\n  <div class=\"shrink-0\">\n    <img class=\"h-12 w-12\" src=\"/img/logo.svg\" alt=\"Logo\">\n  </div>\n  <div>\n    <div class=\"text-xl font-medium text-black\">ChitChat</div>\n    <p class=\"text-slate-500\">You have a new message!</p>\n  </div>\n</div>" }
   },
   {
-    category: "tailwind", topic: "responsive", title: "Responsive Design", order: 2,
+    category: "tailwind", topic: "tailwind-responsive", title: "Responsive Design", order: 2,
     content: {
       english: "Tailwind uses a mobile-first breakpoint system. Use prefixes like 'sm:', 'md:', 'lg:', 'xl:' to apply styles at different screen sizes. For example, 'w-1/2 md:w-full' means half-width on small screens and full-width on medium and up.",
       hinglish: "Tailwind mobile-first approach use karta hai. 'sm:', 'md:', 'lg:' prefixes se aap responsive designs bana sakte hain. Jaise 'w-1/2 md:w-full' ka matlab hai ki mobile par half-width aur medium screens par full-width."
@@ -24,7 +24,7 @@ const TAILWIND_LESSONS = [
 
 const REACT_LESSONS = [
   {
-    category: "react", topic: "intro", title: "Introduction to React", order: 1,
+    category: "react", topic: "react-intro", title: "Introduction to React", order: 1,
     content: {
       english: "React is a JavaScript library for building user interfaces. It's component-based, meaning you build small, reusable pieces of UI and combine them to make complex apps. It uses a Virtual DOM for performance.",
       hinglish: "React ek JS library hai UI banane ke liye. Ye component-based hai, jiska matlab hai aap UI ko chhote reusable pieces mein divide karke unhe combine kar sakte hain."
@@ -35,7 +35,7 @@ const REACT_LESSONS = [
 
 const NEXTJS_LESSONS = [
   {
-    category: "nextjs", topic: "intro", title: "Introduction to Next.js", order: 1,
+    category: "nextjs", topic: "nextjs-intro", title: "Introduction to Next.js", order: 1,
     content: {
       english: "Next.js is a React framework for building full-stack web applications. You use React Components to build user interfaces, and Next.js for additional features like routing and data fetching.",
       hinglish: "Next.js ek React framework hai full-stack apps banane ke liye. Ismein routing aur data fetching jaise features pehle se built-in hote hain."
