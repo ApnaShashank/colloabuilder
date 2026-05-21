@@ -12,6 +12,23 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import Skeleton from '@/components/ui/Skeleton';
 import { toast } from 'sonner';
 
+const PROVIDER_MODELS: Record<string, { label: string; value: string }[]> = {
+  openrouter: [
+    { label: "Llama 3.3 70B (Free)", value: "meta-llama/llama-3.3-70b-instruct:free" },
+    { label: "Qwen 2.5 Coder 32B (Free)", value: "qwen/qwen-2.5-coder-32b-instruct:free" },
+    { label: "Gemini 2.0 Flash Exp (Free)", value: "google/gemini-2.0-flash-exp:free" }
+  ],
+  groq: [
+    { label: "Llama 3.3 70B Versatile", value: "llama-3.3-70b-versatile" },
+    { label: "Mixtral 8x7B 32768", value: "mixtral-8x7b-32768" },
+    { label: "Gemma 2 9B IT", value: "gemma2-9b-it" }
+  ],
+  tavily: [
+    { label: "Tavily Search API (LLM Answer)", value: "tavily" }
+  ],
+  custom_provider: []
+};
+
 export default function RoadmapPage() {
   const [view, setView] = useState('lobby');
   const [loading, setLoading] = useState(true);
@@ -20,6 +37,13 @@ export default function RoadmapPage() {
   const [activeRoadmap, setActiveRoadmap] = useState<any>(null);
   const [formData, setFormData] = useState({ targetRole: '', focusArea: '', additionalInfo: '' });
   const [dayNodes, setDayNodes] = useState<any[]>([]);
+
+  const [aiProvider, setAiProvider] = useState("openrouter");
+  const [aiModel, setAiModel] = useState("meta-llama/llama-3.3-70b-instruct:free");
+  const [aiApiKey, setAiApiKey] = useState("");
+  const [aiEndpoint, setAiEndpoint] = useState("");
+  const [hasLoaded, setHasLoaded] = useState(false);
+  const [showAiSettings, setShowAiSettings] = useState(false);
 
   useEffect(() => {
     async function fetchRoadmaps() {
@@ -37,7 +61,28 @@ export default function RoadmapPage() {
       }
     }
     fetchRoadmaps();
+
+    if (typeof window !== "undefined") {
+      const storedProvider = localStorage.getItem("aiProvider") || "openrouter";
+      const storedModel = localStorage.getItem("aiModel") || "meta-llama/llama-3.3-70b-instruct:free";
+      const storedApiKey = localStorage.getItem("aiApiKey") || "";
+      const storedEndpoint = localStorage.getItem("aiEndpoint") || "";
+      setAiProvider(storedProvider === "custom" ? "custom_provider" : storedProvider);
+      setAiModel(storedModel === "meta-llama/llama-3.1-8b-instruct:free" ? "meta-llama/llama-3.3-70b-instruct:free" : storedModel);
+      setAiApiKey(storedApiKey);
+      setAiEndpoint(storedEndpoint);
+      setHasLoaded(true);
+    }
   }, []);
+
+  useEffect(() => {
+    if (hasLoaded && typeof window !== "undefined") {
+      localStorage.setItem("aiProvider", aiProvider);
+      localStorage.setItem("aiModel", aiModel);
+      localStorage.setItem("aiApiKey", aiApiKey);
+      localStorage.setItem("aiEndpoint", aiEndpoint);
+    }
+  }, [aiProvider, aiModel, aiApiKey, aiEndpoint, hasLoaded]);
 
   useEffect(() => {
     if (activeRoadmap) {
@@ -64,7 +109,13 @@ export default function RoadmapPage() {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${token}`
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          ...formData,
+          aiProvider,
+          aiModel,
+          aiApiKey,
+          aiEndpoint
+        })
       });
       const data = await res.json().catch(() => ({ success: false }));
       if (data.success) {
@@ -108,7 +159,11 @@ export default function RoadmapPage() {
             targetRole: activeRoadmap?.title,
             focusArea: activeRoadmap?.description,
             day: node.day
-          }
+          },
+          aiProvider,
+          aiModel,
+          aiApiKey,
+          aiEndpoint
         })
       });
       const data = await res.json().catch(() => ({ success: false }));
@@ -217,6 +272,111 @@ export default function RoadmapPage() {
                     value={formData.focusArea} onChange={e => setFormData({...formData, focusArea: e.target.value})}
                   />
                </div>
+
+               {/* AI Settings Accordion Toggle */}
+               <div className="pt-2">
+                  <button 
+                     type="button"
+                     onClick={() => setShowAiSettings(!showAiSettings)}
+                     className="w-full flex items-center justify-between py-2 border-b border-white/5 text-[9px] font-black text-neutral-500 uppercase tracking-widest hover:text-white transition-colors"
+                  >
+                     <span>AI Engine Configuration</span>
+                     <span className={`text-[12px] font-mono transform transition-transform ${showAiSettings ? 'rotate-90' : ''}`}>▶</span>
+                  </button>
+                  
+                  <AnimatePresence>
+                     {showAiSettings && (
+                        <motion.div 
+                           initial={{ height: 0, opacity: 0 }}
+                           animate={{ height: "auto", opacity: 1 }}
+                           exit={{ height: 0, opacity: 0 }}
+                           className="overflow-hidden space-y-4 pt-4 pb-2"
+                        >
+                           <div className="space-y-1.5">
+                              <label className="text-[8px] font-black text-neutral-500 uppercase tracking-widest px-1">AI Provider</label>
+                              <select 
+                                 className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-xs text-white focus:border-white/20 outline-none"
+                                 value={aiProvider}
+                                 onChange={(e) => {
+                                    const val = e.target.value;
+                                    setAiProvider(val);
+                                    if (val === "tavily") {
+                                       setAiModel("tavily");
+                                    } else if (val === "custom_provider") {
+                                       setAiModel("");
+                                    } else {
+                                       setAiModel(PROVIDER_MODELS[val]?.[0]?.value || "");
+                                    }
+                                 }}
+                              >
+                                 <option value="openrouter" className="bg-[#090909]">OpenRouter (Free)</option>
+                                 <option value="groq" className="bg-[#090909]">Groq API</option>
+                                 <option value="tavily" className="bg-[#090909]">Tavily AI (Search)</option>
+                                 <option value="custom_provider" className="bg-[#090909]">Custom API Provider</option>
+                              </select>
+                           </div>
+
+                           <div className="space-y-1.5">
+                              <label className="text-[8px] font-black text-neutral-500 uppercase tracking-widest px-1">
+                                 {aiProvider === "custom_provider" ? "Custom Model Name" : "AI Model"}
+                              </label>
+                              {aiProvider === "tavily" ? (
+                                 <div className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-4 py-3 text-xs text-neutral-500">
+                                    Default Tavily Search + Answer Synthesizer
+                                 </div>
+                              ) : aiProvider === "custom_provider" ? (
+                                 <input 
+                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-xs text-white focus:border-white/20 outline-none"
+                                    placeholder="E.G. gpt-4o, deepseek-chat"
+                                    value={aiModel}
+                                    onChange={(e) => setAiModel(e.target.value)}
+                                 />
+                              ) : (
+                                 <select 
+                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-xs text-white focus:border-white/20 outline-none"
+                                    value={aiModel}
+                                    onChange={(e) => setAiModel(e.target.value)}
+                                 >
+                                    {PROVIDER_MODELS[aiProvider]?.map((m) => (
+                                       <option key={m.value} value={m.value} className="bg-[#090909]">
+                                          {m.label}
+                                       </option>
+                                    ))}
+                                 </select>
+                              )}
+                           </div>
+
+                           {aiProvider === "custom_provider" && (
+                              <div className="space-y-1.5">
+                                 <label className="text-[8px] font-black text-neutral-500 uppercase tracking-widest px-1">
+                                    Custom Endpoint URL
+                                 </label>
+                                 <input 
+                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-xs text-white focus:border-white/20 outline-none"
+                                    placeholder="E.G. https://api.openai.com/v1"
+                                    value={aiEndpoint}
+                                    onChange={(e) => setAiEndpoint(e.target.value)}
+                                 />
+                              </div>
+                           )}
+
+                           <div className="space-y-1.5">
+                              <label className="text-[8px] font-black text-neutral-500 uppercase tracking-widest px-1">
+                                 {aiProvider === "custom_provider" ? "Custom API Key (Required)" : "Custom API Key (Optional)"}
+                              </label>
+                              <input 
+                                 type="password"
+                                 className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-xs text-white focus:border-white/20 outline-none"
+                                 placeholder={aiProvider === "custom_provider" ? "Enter custom provider API key" : `Key for ${aiProvider.toUpperCase()}`}
+                                 value={aiApiKey}
+                                 onChange={(e) => setAiApiKey(e.target.value)}
+                              />
+                           </div>
+                        </motion.div>
+                     )}
+                  </AnimatePresence>
+               </div>
+
                <button 
                 onClick={handleCreateNew}
                 className="w-full py-3 bg-white text-black rounded-lg font-black uppercase tracking-widest text-[9px] hover:bg-neutral-200 transition-all pt-3.5"

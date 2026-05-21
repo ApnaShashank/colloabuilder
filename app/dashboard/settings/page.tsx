@@ -26,10 +26,32 @@ import Skeleton from "@/components/ui/Skeleton";
 import { useUser } from "@/context/UserContext";
 import { toast } from "sonner";
 
+const PROVIDER_MODELS: Record<string, { label: string; value: string }[]> = {
+  openrouter: [
+    { label: "Llama 3.3 70B (Free)", value: "meta-llama/llama-3.3-70b-instruct:free" },
+    { label: "Qwen 2.5 Coder 32B (Free)", value: "qwen/qwen-2.5-coder-32b-instruct:free" },
+    { label: "Gemini 2.0 Flash Exp (Free)", value: "google/gemini-2.0-flash-exp:free" }
+  ],
+  groq: [
+    { label: "Llama 3.3 70B Versatile", value: "llama-3.3-70b-versatile" },
+    { label: "Mixtral 8x7B 32768", value: "mixtral-8x7b-32768" },
+    { label: "Gemma 2 9B IT", value: "gemma2-9b-it" }
+  ],
+  tavily: [
+    { label: "Tavily Search API (LLM Answer)", value: "tavily" }
+  ],
+  custom_provider: []
+};
+
 export default function SettingsPage() {
   const { user, refreshUser } = useUser();
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [aiProvider, setAiProvider] = useState("openrouter");
+  const [aiModel, setAiModel] = useState("meta-llama/llama-3.3-70b-instruct:free");
+  const [aiApiKey, setAiApiKey] = useState("");
+  const [aiEndpoint, setAiEndpoint] = useState("");
+  const [hasLoaded, setHasLoaded] = useState(false);
   const [formData, setFormData] = useState<any>({
     name: "",
     username: "",
@@ -80,6 +102,18 @@ export default function SettingsPage() {
         techStack: (user as any).techStack?.join(", ") || "",
         customLinks: (user as any).customLinks || []
       });
+
+      if (typeof window !== "undefined") {
+        const storedProvider = localStorage.getItem("aiProvider") || "openrouter";
+        const storedModel = localStorage.getItem("aiModel") || "meta-llama/llama-3.3-70b-instruct:free";
+        const storedApiKey = localStorage.getItem("aiApiKey") || "";
+        const storedEndpoint = localStorage.getItem("aiEndpoint") || "";
+        setAiProvider(storedProvider === "custom" ? "custom_provider" : storedProvider);
+        setAiModel(storedModel === "meta-llama/llama-3.1-8b-instruct:free" ? "meta-llama/llama-3.3-70b-instruct:free" : storedModel);
+        setAiApiKey(storedApiKey);
+        setAiEndpoint(storedEndpoint);
+        setHasLoaded(true);
+      }
     }
   }, [user]);
 
@@ -102,6 +136,12 @@ export default function SettingsPage() {
         body: JSON.stringify(processedData),
       });
       if (res.ok) {
+        if (typeof window !== "undefined") {
+          localStorage.setItem("aiProvider", aiProvider);
+          localStorage.setItem("aiModel", aiModel);
+          localStorage.setItem("aiApiKey", aiApiKey);
+          localStorage.setItem("aiEndpoint", aiEndpoint);
+        }
         toast.success("Profile updated successfully");
         window.location.reload();
       }
@@ -434,7 +474,98 @@ export default function SettingsPage() {
             </div>
          </section>
 
-         {/* 5. Integrity Check (Security) */}
+         {/* 5. AI Assistant Settings */}
+         <section className="space-y-10">
+            <div className="flex items-center gap-4">
+               <span className="text-white font-black text-xs italic opacity-30">05</span>
+               <h3 className="text-white font-black uppercase italic text-sm tracking-widest">AI Assistant Settings</h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white/[0.01] border border-white/5 p-8 rounded-[2rem] shadow-lg">
+               <div className="space-y-3">
+                  <label className="text-[9px] font-black text-neutral-700 uppercase tracking-widest italic ml-1">AI Provider</label>
+                  <select 
+                     className="w-full bg-white/[0.02] border border-white/5 rounded-2xl px-6 py-5 text-[12px] font-black uppercase italic text-white focus:border-primary/50 outline-none transition-all focus:bg-white/[0.04]"
+                     value={aiProvider}
+                     onChange={(e) => {
+                        const val = e.target.value;
+                        setAiProvider(val);
+                        if (val === "tavily") {
+                           setAiModel("tavily");
+                        } else if (val === "custom_provider") {
+                           setAiModel("");
+                        } else {
+                           setAiModel(PROVIDER_MODELS[val]?.[0]?.value || "");
+                        }
+                     }}
+                  >
+                     <option value="openrouter" className="bg-black text-white">OpenRouter (Free Models)</option>
+                     <option value="groq" className="bg-black text-white">Groq API</option>
+                     <option value="tavily" className="bg-black text-white">Tavily AI (Search API)</option>
+                     <option value="custom_provider" className="bg-black text-white">Custom API Provider</option>
+                  </select>
+               </div>
+
+               <div className="space-y-3">
+                  <label className="text-[9px] font-black text-neutral-700 uppercase tracking-widest italic ml-1">
+                     {aiProvider === "custom_provider" ? "Custom Model Name" : "AI Model"}
+                  </label>
+                  {aiProvider === "tavily" ? (
+                     <div className="w-full bg-white/[0.01] border border-white/5 rounded-2xl px-6 py-5 text-[12px] font-black uppercase italic text-neutral-500">
+                        Default Tavily Search + Answer Synthesizer
+                     </div>
+                  ) : aiProvider === "custom_provider" ? (
+                     <input 
+                        className="w-full bg-white/[0.02] border border-white/5 rounded-2xl px-6 py-5 text-[12px] font-black uppercase italic text-white focus:border-primary/50 outline-none transition-all focus:bg-white/[0.04]"
+                        placeholder="E.G. gpt-4o, deepseek-chat"
+                        value={aiModel}
+                        onChange={(e) => setAiModel(e.target.value)}
+                     />
+                  ) : (
+                     <select 
+                        className="w-full bg-white/[0.02] border border-white/5 rounded-2xl px-6 py-5 text-[12px] font-black uppercase italic text-white focus:border-primary/50 outline-none transition-all focus:bg-white/[0.04]"
+                        value={aiModel}
+                        onChange={(e) => setAiModel(e.target.value)}
+                     >
+                        {PROVIDER_MODELS[aiProvider]?.map((m) => (
+                           <option key={m.value} value={m.value} className="bg-black text-white">
+                              {m.label}
+                           </option>
+                        ))}
+                     </select>
+                  )}
+               </div>
+
+               {aiProvider === "custom_provider" && (
+                  <div className="md:col-span-2 space-y-3">
+                     <label className="text-[9px] font-black text-neutral-700 uppercase tracking-widest italic ml-1">
+                        Custom Endpoint URL (Required)
+                     </label>
+                     <input 
+                        className="w-full bg-white/[0.02] border border-white/5 rounded-2xl px-6 py-5 text-[12px] font-black uppercase italic text-white focus:border-primary/50 outline-none transition-all focus:bg-white/[0.04]"
+                        placeholder="E.G. https://api.openai.com/v1"
+                        value={aiEndpoint}
+                        onChange={(e) => setAiEndpoint(e.target.value)}
+                     />
+                  </div>
+               )}
+
+               <div className="md:col-span-2 space-y-3 pt-4 border-t border-white/5">
+                  <label className="text-[9px] font-black text-neutral-700 uppercase tracking-widest italic ml-1">
+                     {aiProvider === "custom_provider" ? "Custom API Key (Required)" : "Custom API Key (Optional / Bypasses Default Rate Limits)"}
+                  </label>
+                  <input 
+                     type="password"
+                     className="w-full bg-white/[0.02] border border-white/5 rounded-2xl px-6 py-5 text-[12px] font-black uppercase italic text-white focus:border-primary/50 outline-none transition-all focus:bg-white/[0.04]"
+                     placeholder={aiProvider === "custom_provider" ? "Enter your custom provider API key" : `Enter custom key for ${aiProvider.toUpperCase()} (leave blank to use server keys)`}
+                     value={aiApiKey}
+                     onChange={(e) => setAiApiKey(e.target.value)}
+                  />
+               </div>
+            </div>
+         </section>
+
+         {/* 6. Integrity Check (Security) */}
          <section className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-10 space-y-8">
             <div className="flex items-center justify-between">
                <h4 className="text-white font-black italic uppercase text-sm flex items-center gap-3">
